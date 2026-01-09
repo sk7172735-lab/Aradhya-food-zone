@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu Card | Aradhya Food Zone</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#fffaf3;}
+header{background:#1d3557;color:#fff;text-align:center;padding:20px;}
+.menu-card{margin:15px;background:#fff;border-radius:12px;padding:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);}
+.menu-title{text-align:center;font-size:22px;color:#e63946;margin-bottom:10px;}
+.menu-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #ccc;}
+.menu-row:last-child{border:none;}
+.price{font-weight:bold;}
+.order-btn{width:100%;padding:10px;margin-top:8px;
+background:#e63946;color:#fff;border:none;border-radius:6px;}
+.back{text-align:center;margin:20px;}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>📋 Menu Card</h1>
+  <p>Aradhya Food Zone</p>
+</header>
+
+<div class="menu-card">
+  <div class="menu-title">🥟 Momos</div>
+
+  <div class="menu-row">
+    <span>Veg Steam Momos (6 pcs)</span>
+    <span class="price">₹60</span>
+  </div>
+  <button class="order-btn" onclick="orderPay('Veg Steam Momos',60)">Order & Pay</button>
+
+  <div class="menu-row">
+    <span>Veg Fried Momos</span>
+    <span class="price">₹80</span>
+  </div>
+  <button class="order-btn" onclick="orderPay('Veg Fried Momos',80)">Order & Pay</button>
+</div>
+
+<div class="menu-card">
+  <div class="menu-title">🍜 Maggi</div>
+
+  <div class="menu-row">
+    <span>Plain Maggi</span>
+    <span class="price">₹40</span>
+  </div>
+  <button class="order-btn" onclick="orderPay('Plain Maggi',40)">Order & Pay</button>
+
+  <div class="menu-row">
+    <span>Cheese Maggi</span>
+    <span class="price">₹70</span>
+  </div>
+  <button class="order-btn" onclick="orderPay('Cheese Maggi',70)">Order & Pay</button>
+</div>
+
+<div class="menu-card">
+  <div class="menu-title">🍟 Snacks</div>
+
+  <div class="menu-row">
+    <span>French Fries</span>
+    <span class="price">₹60</span>
+  </div>
+  <button class="order-btn" onclick="orderPay('French Fries',60)">Order & Pay</button>
+</div>
+
+<div class="menu-card">
+  <div class="menu-title">🍔 Burgers</div>
+
+  <!-- VEG BURGER -->
+  <div class="menu-row">
+    <span>🥬 Veg Burger</span>
+    <span class="price">₹70</span>
+  </div>
+  <button class="order-btn" onclick="orderPay('Veg Burger',70)">
+    Order & Pay
+  </button>
+
+  <div class="menu-row">
+    <span>🧀 Cheese Veg Burger</span>
+    <span class="price">₹90</span>
+  </div>
+  <button class="order-btn" onclick="orderPay('Cheese Veg Burger',90)">
+    Order & Pay
+  </button>
+
+  <!-- CHICKEN BURGER -->
+  <div class="menu-row">
+    <span>🍗 Chicken Burger</span>
+    <span class="price">₹110</span>
+  </div>
+  <button class="order-btn" onclick="orderPay('Chicken Burger',110)">
+    Order & Pay
+  </button>
+
+  <div class="menu-row">
+    <span>🍗🧀 Chicken Cheese Burger</span>
+    <span class="price">₹130</span>
+  </div>
+  <button class="order-btn" onclick="orderPay('Chicken Cheese Burger',130)">
+    Order & Pay
+  </button>
+</div>
+
+
+<div class="back">
+  <a href="index.html">⬅ Back to Home</a>
+</div>
+
+<script>
+function orderPay(item,amount){
+  let upiId="sk7172735-1@okaxis"; 
+  let name="Aradhya Food Zone";
+
+  let upi=`upi://pay?pa=${upiId}&pn=${encodeURIComponent(name)}&am=${amount}&cu=INR`;
+
+  let msg=encodeURIComponent(
+   "Hello, maine "+item+" order kiya hai.\nAmount: ₹"+amount+"\nPayment kar diya hai."
+  );
+
+  window.location.href=upi;
+  setTimeout(()=>{
+    window.open("https://wa.me/917807600465?text="+msg,"_blank");
+  },1500);
+}
+</script>
+
+</body>
+</html>
